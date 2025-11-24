@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Health Assistant - Home</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- User Info Bar -->
+        <div class="user-bar" id="userBar" style="display: none;">
+            <div class="user-info">
+                <span class="user-avatar">👤</span>
+                <span class="user-name" id="userName">User</span>
+            </div>
+            <div class="user-actions">
+                <button class="user-btn" onclick="window.location.href='reports.html'">📊 My Reports</button>
+                <button class="user-btn logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+        <div class="hero-section">
+            <div class="hero-content">
+                <h1>Welcome to Your Mental Health Companion</h1>
+                <p class="subtitle">A safe space for support and understanding</p>
+                <p class="subtitle" style="font-size: 1rem; color: #6B9BD1;">� Powered by Groq API with Llama 3.1 - Fast & Reliable</p>
+                
+                <div class="info-card">
+                    <h2>How it works</h2>
+                    <ul class="features-list">
+                        <li>
+                            <span class="icon">💬</span>
+                            <div>
+                                <strong>Chat with AI Therapist</strong>
+                                <p>Have a confidential conversation with our empathetic AI assistant</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="icon">📷</span>
+                            <div>
+                                <strong>Emotion Detection</strong>
+                                <p>Optional camera access helps us understand your emotional state better</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="icon">📊</span>
+                            <div>
+                                <strong>Session Report</strong>
+                                <p>Receive a comprehensive report after each session</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="disclaimer">
+                    <p><strong>Important:</strong> This is an AI assistant and not a replacement for professional mental health care. If you're experiencing a crisis, please contact emergency services or a crisis hotline.</p>
+                </div>
+
+                <button class="start-btn" onclick="startSession()">
+                    <span>Start Your Session</span>
+                    <span class="arrow">→</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+
+        // Check authentication on page load
+        window.addEventListener('load', async () => {
+            try {
+                const response = await fetch(`${API_URL}/check-auth`, {
+                    credentials: 'include'
+                });
+                const data = await response.json();
+
+                if (data.authenticated) {
+                    // Show user bar
+                    document.getElementById('userBar').style.display = 'flex';
+                    document.getElementById('userName').textContent = data.user.username;
+                    
+                    // Store user data
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                } else {
+                    // Redirect to login
+                    window.location.href = 'login.html';
+                }
+            } catch (error) {
+                console.error('Auth check failed:', error);
+                // Redirect to login if server is down
+                window.location.href = 'login.html';
+            }
+        });
+
+        async function startSession() {
+            // Create new session in database
+            try {
+                const response = await fetch(`${API_URL}/session/start`, {
+                    method: 'POST',
+                    credentials: 'include'
+                });
+                const data = await response.json();
+
+                if (data.success) {
+                    // Store session ID
+                    localStorage.setItem('current_session_id', data.session_id);
+                    localStorage.setItem('sessionStartTime', new Date().toISOString());
+                    
+                    // Navigate to chat
+                    window.location.href = 'chat.html';
+                } else {
+                    alert('Failed to start session. Please try again.');
+                }
+            } catch (error) {
+                console.error('Failed to start session:', error);
+                alert('Connection error. Please make sure the server is running.');
+            }
+        }
+
+        async function logout() {
+            try {
+                await fetch(`${API_URL}/logout`, {
+                    method: 'POST',
+                    credentials: 'include'
+                });
+            } catch (error) {
+                console.error('Logout error:', error);
+            }
+            
+            // Clear local data
+            localStorage.clear();
+            
+            // Redirect to login
+            window.location.href = 'login.html';
+        }
+    </script>
+    
+    <style>
+        .user-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-avatar {
+            font-size: 24px;
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .user-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            background: #f0f0f0;
+            color: #333;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .user-btn:hover {
+            background: #e0e0e0;
+            transform: translateY(-2px);
+        }
+
+        .logout-btn {
+            background: #fee;
+            color: #c33;
+        }
+
+        .logout-btn:hover {
+            background: #fdd;
+        }
+    </style>
+</body>
+</html>
+            const confirmation = confirm("Starting a new session will clear any previous session data. Continue?");
+            if (confirmation) {
+                localStorage.removeItem('sessionData');
+                localStorage.removeItem('emotionData');
+                localStorage.setItem('sessionStartTime', new Date().toISOString());
+                window.location.href = 'chat.html';
+            }
+        }
+    </script>
+</body>
+</html>

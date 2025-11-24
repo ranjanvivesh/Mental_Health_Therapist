@@ -1,0 +1,37 @@
+# Sensitive Configuration Files
+.env
+config.js
+mental_health.db
+
+# MongoDB Atlas / Database
+*.db
+*.sqlite
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Backup files
+*.backup
+auth_server.py.backup
+

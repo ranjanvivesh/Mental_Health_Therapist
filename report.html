@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session Report - Mental Health Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="container report-container">
+        <div class="report-header">
+            <h1>Session Report</h1>
+            <p class="report-date" id="reportDate"></p>
+        </div>
+
+        <div class="report-content">
+            <!-- Session Overview -->
+            <div class="report-card">
+                <h2>Session Overview</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-label">Duration</span>
+                        <span class="stat-value" id="sessionDuration">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Messages Exchanged</span>
+                        <span class="stat-value" id="messageCount">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Primary Emotion</span>
+                        <span class="stat-value" id="primaryEmotion">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Emotion Changes</span>
+                        <span class="stat-value" id="emotionChanges">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Emotion Analysis -->
+            <div class="report-card">
+                <h2>Emotional Journey</h2>
+                <canvas id="emotionChart"></canvas>
+            </div>
+
+            <!-- Key Topics Discussed -->
+            <div class="report-card">
+                <h2>Conversation Highlights</h2>
+                <div id="conversationHighlights"></div>
+            </div>
+
+            <!-- AI Insights -->
+            <div class="report-card">
+                <h2>Session Insights</h2>
+                <div id="sessionInsights" class="insights-content"></div>
+            </div>
+
+            <!-- Recommendations -->
+            <div class="report-card">
+                <h2>Recommendations</h2>
+                <div id="recommendations" class="recommendations-content"></div>
+            </div>
+
+            <!-- Crisis Support Hotline -->
+            <div class="report-card" style="border-left: 5px solid #dc3545;">
+                <h2 style="color: #dc3545;">🆘 Need Immediate Help?</h2>
+                <p style="color: #5A4A3A; font-size: 1.1rem; margin-bottom: 15px;">
+                    If you're experiencing a mental health crisis or need urgent support, please reach out:
+                </p>
+                <div style="background: #fff0f0; padding: 20px; border-radius: 16px; text-align: center;">
+                    <p style="color: #dc3545; font-size: 1.3rem; font-weight: 600; margin-bottom: 10px;">
+                        National Mental Health Helpline (India)
+                    </p>
+                    <p style="color: #dc3545; font-size: 2rem; font-weight: 700; margin: 10px 0;">
+                        📞 08046110007
+                    </p>
+                    <p style="color: #dc3545; font-size: 1.3rem; font-weight: 600; margin-top: 15px;">
+                        Vandrevala Foundation (24/7)
+                    </p>
+                    <p style="color: #dc3545; font-size: 2rem; font-weight: 700; margin: 10px 0;">
+                        📞 1860-2662-345 / 1800-2333-330
+                    </p>
+                    <p style="color: #8A7A6A; font-size: 0.95rem; margin-top: 15px;">
+                        Available 24/7 • Toll-Free • Confidential
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="report-actions">
+            <button class="secondary-btn" onclick="downloadReport()">Download Report</button>
+            <button class="primary-btn" onclick="window.location.href='index.html'">Start New Session</button>
+        </div>
+    </div>
+
+    <script src="report.js"></script>
+</body>
+</html>

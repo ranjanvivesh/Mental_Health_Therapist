@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Therapy Session - Mental Health Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Face-api.js - Pre-trained Models for Face and Emotion Detection -->
+    <script defer src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/dist/face-api.min.js"></script>
+</head>
+<body class="chat-page">
+    <div class="chat-container">
+        <!-- Header -->
+        <div class="chat-header">
+            <div class="header-left">
+                <h2>Therapy Session</h2>
+                <span class="session-time" id="sessionTimer">00:00</span>
+            </div>
+            <div class="header-right">
+                <button class="camera-toggle" id="cameraToggle" onclick="toggleCamera()">
+                    <span id="cameraIcon">📷</span>
+                    <span id="cameraStatus">Enable Camera</span>
+                </button>
+                <button class="end-session-btn" onclick="endSession()">End Session</button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="chat-main">
+            <!-- Video Feed -->
+            <div class="video-container" id="videoContainer" style="display: none;">
+                <video id="video" autoplay muted></video>
+                <canvas id="overlay"></canvas>
+                <div class="emotion-display" id="emotionDisplay">
+                    <span class="emotion-label">Current Emotion:</span>
+                    <span class="emotion-value" id="currentEmotion">Neutral</span>
+                </div>
+            </div>
+
+            <!-- Chat Area -->
+            <div class="chat-area">
+                <div class="messages-container" id="messagesContainer">
+                    <!-- Messages will be added here -->
+                </div>
+
+                <!-- Input Area -->
+                <div class="input-area">
+                    <textarea 
+                        id="messageInput" 
+                        placeholder="Share your thoughts..." 
+                        rows="1"
+                        onkeypress="handleKeyPress(event)"
+                    ></textarea>
+                    <button class="send-btn" onclick="sendMessage()" id="sendBtn">
+                        <span>Send</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="chat.js"></script>
+</body>
+</html>

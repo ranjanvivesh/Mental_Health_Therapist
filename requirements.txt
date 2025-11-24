@@ -1,0 +1,24 @@
+# Requirements for Training Custom Emotion Detection Model
+
+# Core ML/DL frameworks (Python 3.12 compatible)
+tensorflow==2.18.0
+keras
+
+# Image processing
+Pillow>=10.0.0
+
+# Data visualization
+matplotlib>=3.8.0
+seaborn>=0.13.0
+
+# Scientific computing
+numpy<2.0.0
+scipy>=1.11.0
+
+# Machine learning utilities
+scikit-learn>=1.3.0
+
+# Progress bars
+tqdm>=4.66.0
+
+# We'll convert to TensorFlow.js manually after training
