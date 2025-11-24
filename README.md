@@ -1,10 +1,10 @@
-# AI Mental Health Assistant 🧠💙
+# AI Mental Health Assistant
 
 A compassionate web application that provides AI-powered mental health support with real-time emotion detection and comprehensive session reporting.
 
-**Now powered by Groq API with Llama 3.1!** ⚡
+**Now powered by Groq API with Llama 3.1!** 
 
-## Features ✨
+## Features 
 
 - **Cloud AI Therapist**: Lightning-fast conversations using Groq API + Llama 3.1
 - **Ultra-Fast Responses**: Groq's LPU technology delivers responses in 1-2 seconds
@@ -29,7 +29,7 @@ Beautiful landing page with session information and start button
 - AI-generated insights and recommendations
 - Downloadable report
 
-## Technology Stack 🛠️
+## Technology Stack 
 
 - **Frontend**: HTML5, CSS3, JavaScript (Vanilla)
 - **AI Model**: Llama 3.1 (70B) via Groq API (Cloud-based, Fast)
@@ -38,25 +38,24 @@ Beautiful landing page with session information and start button
 - **Database**: MongoDB Atlas (Cloud)
 - **Charts**: Chart.js
 
-## Why Groq API? ⚡
+## Why Groq API? 
 
-### ✅ **Advantages:**
-- **⚡ Lightning Fast**: 1-2 second responses (Groq's LPU technology)
-- **🚀 Easy Setup**: No local installation, just add API key
-- **🆓 Free Tier**: Generous free tier for development
-- **💪 Powerful**: Llama 3.1 70B model (state-of-the-art)
-- **🌐 Cloud-based**: Access from anywhere
-- **🔧 Reliable**: Enterprise-grade infrastructure
+### *Advantages:**
+- * Lightning Fast**: 1-2 second responses (Groq's LPU technology)
+- ** Easy Setup**: No local installation, just add API key
+- ** Free Tier**: Generous free tier for development
+- ** Powerful**: Llama 3.1 70B model (state-of-the-art)
+- ** Cloud-based**: Access from anywhere
+- ** Reliable**: Enterprise-grade infrastructure
 
-### 📊 **Groq Specs:**
+###  **Groq Specs:**
 - Powered by Groq LPU (Language Processing Unit)
 - Llama 3.1 70B model (Meta AI)
 - ~14,400 free requests per day
 - 1-2 second response times
 - OpenAI-compatible API
 
-## Setup Instructions 🚀
-
+## Setup Instructions 
 ### Prerequisites
 - A modern web browser (Chrome, Firefox, Edge, Safari)
 - Python 3.x installed
@@ -104,13 +103,12 @@ Open `test-groq.html` in your browser:
 2. Open `test-groq.html` in browser
 3. Update the API key in the test file (Line 124)
 4. Click "Run Tests"
-5. All tests should pass ✅
-
+5. All tests should pass 
 ### Step 6: Run the Application
 
 **Easy Way - Double Click:**
 ```
-📁 d:\MP\Claude Sonnet4.5\
+ d:\MP\Claude Sonnet4.5\
    └── START_MONGODB.bat  ← Double-click this!
 ```
 
@@ -170,7 +168,7 @@ http://localhost:8000
 - Get personalized recommendations
 - Download report as text file
 
-## 📁 File Structure
+##  File Structure
 
 ```
 mental-health-assistant/
@@ -190,7 +188,7 @@ mental-health-assistant/
 └── README.md               # This file
 ```
 
-## Privacy & Data Storage 🔒
+## Privacy & Data Storage 
 
 - **Emotion Detection**: Runs locally in browser, never uploaded
 - **Chat Messages**: Saved to secure MongoDB Atlas database
@@ -278,7 +276,7 @@ The AI is configured to:
 ### Customizing the AI
 Edit the `SYSTEM_PROMPT` in `chat.js` to modify AI behavior.
 
-## Browser Compatibility 🌐
+## Browser Compatibility 
 
 Tested and working on:
 - ✅ Chrome 90+
@@ -314,7 +312,7 @@ Tested and working on:
 - **Browser Settings**: Check if cookies/storage are enabled
 - **Storage Full**: Clear old browser data if storage is full
 
-## Customization 🎨
+## Customization 
 
 ### Changing Colors
 Edit CSS variables in `styles.css`:
@@ -333,7 +331,7 @@ Edit `SYSTEM_PROMPT` in `chat.js` to change how the AI responds.
 ### Adding More Emotions
 The face-api.js model supports 7 emotions by default. To add custom emotion recognition, you'd need to train a custom model.
 
-## Limitations & Disclaimers ⚠️
+## Limitations & Disclaimers 
 
 ### Important Notice
 **This application is NOT a replacement for professional mental health care.**
@@ -348,8 +346,7 @@ The face-api.js model supports 7 emotions by default. To add custom emotion reco
 - AI responses are generated, not from a real therapist
 - Free API tiers have rate limits
 - Data only stored locally (can be lost if browser data cleared)
-
-## Future Enhancements 🚀
+## Future Enhancements 
 
 Potential features to add:
 - [ ] User authentication for multi-device access
@@ -361,7 +358,7 @@ Potential features to add:
 - [ ] Export reports to PDF
 - [ ] Dark mode toggle
 
-## Support & Resources 📞
+## Support & Resources 
 
 ### Crisis Resources
 - **National Suicide Prevention Lifeline**: 988 (US)
@@ -401,17 +398,17 @@ For questions, suggestions, or issues:
 
 ---
 
-**Remember**: Your mental health matters. This tool is here to support you, but please seek professional help when needed. You're not alone. 💙
+**Remember**: Your mental health matters. This tool is here to support you, but please seek professional help when needed. You're not alone. 
 
-## Quick Start Checklist ✅
+## Quick Start Checklist 
 
 - [ ] Install Ollama from https://ollama.ai/download
 - [ ] Run `ollama pull llama3.2` to download the model
 - [ ] Start Ollama with `ollama serve` (if not auto-started)
-- [ ] Test with `test-ollama.html` - ensure all checks pass ✅
+- [ ] Test with `test-ollama.html` - ensure all checks pass 
 - [ ] Start local server: `python -m http.server 8000`
 - [ ] Open http://localhost:8000 in browser
 - [ ] Grant camera permissions (optional)
 - [ ] Start your first session!
 
-**Enjoy your journey to better mental health with complete privacy! 🌟🦙**
+**Enjoy your journey to better mental health with complete privacy! **
